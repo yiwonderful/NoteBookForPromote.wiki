@@ -112,3 +112,10 @@ unpivot函数：列转行函数：
 ## 对空间数据进行操作:
 `select  g.pcode,to_char(regexp_replace(sdo_util.to_gmlgeometry(g.geometry),'</?[^>]*>|nbsp;|&','')) as ORDINATES from hwg g;`
 (因直接查询，运行程序内的方法，不支持空间字段，故转换下返回)
+
+## 1.尝试加载 Oracle 客户端库时引发 BadImageFormatException。如果在安装 32 位 Oracle 客户端组件的情况下以 64 位模式运行，将出现此问题。
+solution：
+1.两种客户端和plsql都安装
+2.对应客户端 权限network service权限 
+
+***
