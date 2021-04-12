@@ -1,5 +1,5 @@
 ## 添加用户（随着用户的创建，自动产生与用户同名的schema） 
-* CREATE USER "TESTER" PROFILE "DEFAULT" IDENTIFIED BY "TESTER" DEFAULT TABLESPACE "TESTDATA" TEMPORARY TABLESPACE "TESTTEMP" ACCOUNT UNLOCK;
+* `CREATE USER "TESTER" PROFILE "DEFAULT" IDENTIFIED BY "TESTER" DEFAULT TABLESPACE "TESTDATA" TEMPORARY TABLESPACE "TESTTEMP" ACCOUNT UNLOCK;`
 * 赋权（说实话，这些权限是开发中使用的权限，如果用户生产环境，请自行对于用户创建相应的系统权限）
 * 据说生产环境下，只是connect resource这样的角色就可以了。 
 * `GRANT "CONNECT" TO "TESTER";` 
@@ -67,55 +67,50 @@
 
 ***
 ## partition by关键字是分析性函数的一部分，它和聚合函数不同的地方在于它能返回一个分组中的多条记录，而聚合函数一般只有一条反映统计值的记录，partition by用于给结果集分组，如果没有指定那么它把整个结果集作为一个分组，分区函数一般与排名函数一起使用。
-`select *,row_number() over(order by Score desc) as Sequence from Student;`
-`select *,row_number() over(partition by Grade order by Score desc) as Sequence from Student;`
---处理两个时间之间的差值，并转化为天，分，秒
-a.
-select round(to_number(t.规定完成时间-sysdate)*24)剩余时间,t.规定完成时间,t.* from 投诉业务表 t where t.案件记录号=190549 order by t.立案时间 desc;
+* `select *,row_number() over(order by Score desc) as Sequence from Student;`
+* `select *,row_number() over(partition by Grade order by Score desc) as Sequence from Student;`
+* --处理两个时间之间的差值，并转化为天，分，秒
+* a.
+* select round(to_number(t.规定完成时间-sysdate)*24)剩余时间,t.规定完成时间,t.* from 投诉业务表 t where t.案件记录号=190549 order by t.立案时间 desc;
 
-b.
-select ceil((t.规定完成时间-sysdate)*24)剩余时间,t.规定完成时间,t.* from 投诉业务表 t where t.案件记录号=190549 order by t.立案时间 desc;
-select floor((t.规定完成时间-sysdate)*24)剩余时间,t.规定完成时间,t.* from 投诉业务表 t where t.案件记录号=190549 order by t.立案时间 desc;
+* b.
+* select ceil((t.规定完成时间-sysdate)*24)剩余时间,t.规定完成时间,t.* from 投诉业务表 t where t.案件记录号=190549 order by t.立案时间 desc;
+* select floor((t.规定完成时间-sysdate)*24)剩余时间,t.规定完成时间,t.* from 投诉业务表 t where t.案件记录号=190549 order by t.立案时间 desc;
 
-c.
-select to_char(extract(day from numtodsinterval(t.规定完成时间 - sysdate,'day')))||'天',
+* c.
+* select to_char(extract(day from numtodsinterval(t.规定完成时间 - sysdate,'day')))||'天',
+* to_char(extract(hour from numtodsinterval(t.规定完成时间-sysdate,'day')))||'小时',
+* to_char(extract(minute from numtodsinterval(t.规定完成时间-sysdate,'day')))||'分钟',
+* to_char(round(to_number (extract(second from numtodsinterval(t.规定完成时间-sysdate,'day')))))||'秒',t.规定完成时间,t.* from 投诉业务表 t where t.案件记录号=190549 order by t.立案时间 desc;
 
-         to_char(extract(hour from numtodsinterval(t.规定完成时间-sysdate,'day')))||'小时',
+* 输出语句到output中，便于查看：
+* `DBMS_OUTPUT.PUT_LINE(v_querysql);`
+* os:v_querysql为对应语句
 
-         to_char(extract(minute from numtodsinterval(t.规定完成时间-sysdate,'day')))||'分钟',
+* --修改字段类型
+* `alter table Z_PERMISSION_AUTHORITY rename column  TYPE to TYPE1;`
+* `alter table Z_PERMISSION_AUTHORITY add TYPE VARCHAR2(100);`
+* `update  Z_PERMISSION_AUTHORITY set TYPE = to_char(TYPE1);`
+* `commit;`
 
-         to_char(round(to_number (extract(second from numtodsinterval(t.规定完成时间-sysdate,'day')))))||'秒',t.规定完成时间,t.* from 投诉业务表 t where t.案件记录号=190549 order by t.立案时间 desc;
-
-输出语句到output中，便于查看：
-DBMS_OUTPUT.PUT_LINE(v_querysql);
-os:v_querysql为对应语句
-
---修改字段类型
-alter table Z_PERMISSION_AUTHORITY rename column  TYPE to TYPE1;
-
-alter table Z_PERMISSION_AUTHORITY add TYPE VARCHAR2(100);
-
-update  Z_PERMISSION_AUTHORITY set TYPE = to_char(TYPE1);
-commit;
-
-alter table Z_PERMISSION_AUTHORITY drop column TYPE1;
+* `alter table Z_PERMISSION_AUTHORITY drop column TYPE1;`
 
 ## 行转列，与列转行
-pivot函数：行转列函数：
-　　语法pivot(任一聚合函数 for 需专列的值所在列名 in (需转为列名的值))；
-unpivot函数：列转行函数：
-　　语法：unpivot(新增值所在列的列名 for 新增列转为行后所在列的列名 in (需转为行的列名))；
-执行原理：将pivot函数或unpivot函数接在查询结果集的后面。相当于对结果集进行处理。
+* pivot函数：行转列函数：
+* 　　语法pivot(任一聚合函数 for 需专列的值所在列名 in (需转为列名的值))；
+* unpivot函数：列转行函数：
+* 　　语法：unpivot(新增值所在列的列名 for 新增列转为行后所在列的列名 in (需转为行的列名))；
+* 执行原理：将pivot函数或unpivot函数接在查询结果集的后面。相当于对结果集进行处理。
 
 ***
 
 ## 对空间数据进行操作:
-`select  g.pcode,to_char(regexp_replace(sdo_util.to_gmlgeometry(g.geometry),'</?[^>]*>|nbsp;|&','')) as ORDINATES from hwg g;`
-(因直接查询，运行程序内的方法，不支持空间字段，故转换下返回)
+* `select  g.pcode,to_char(regexp_replace(sdo_util.to_gmlgeometry(g.geometry),'</?[^>]*>|nbsp;|&','')) as ORDINATES from hwg g;`
+* (因直接查询，运行程序内的方法，不支持空间字段，故转换下返回)
 
 ## 1.尝试加载 Oracle 客户端库时引发 BadImageFormatException。如果在安装 32 位 Oracle 客户端组件的情况下以 64 位模式运行，将出现此问题。
-solution：
-1.两种客户端和plsql都安装
-2.对应客户端 权限network service权限 
+* solution：
+* 1.两种客户端和plsql都安装
+* 2.对应客户端 权限network service权限 
 
 ***
