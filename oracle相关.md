@@ -114,3 +114,13 @@
 * 2.对应客户端 权限network service权限 
 
 ***
+
+## 记录被另一个用户锁住
+* 查询是否又被锁住的进程：
+* `select object_id,session_id,locked_mode from v$locked_object;`
+* 找出对应的sid,serial#:
+* `select t2.username,t2.sid,t2.serial#,t2.logon_time `
+* `from v$locked_object t1,v$session t2 `
+* `where t1.session_id=t2.sid order by t2.logon_time; `
+* 清理(杀死)锁住的进程:
+* `alter system kill session 'sid,serial#'; `
