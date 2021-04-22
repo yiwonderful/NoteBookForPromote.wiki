@@ -116,7 +116,7 @@
 ***
 
 ## 记录被另一个用户锁住
-* 查询是否又被锁住的进程：
+* 查询是否有被锁住的进程：
 * `select object_id,session_id,locked_mode from v$locked_object;`
 * 找出对应的sid,serial#:
 * `select t2.username,t2.sid,t2.serial#,t2.logon_time `
