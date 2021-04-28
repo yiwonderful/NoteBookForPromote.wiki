@@ -8,3 +8,9 @@
 * `root D:/code/12-30dp/qyhdp;`
 * `index  index.html index.htm;`
 * `}`
+
+# 基本命令
+* `nginx -s stop`	        fast shutdown
+* `nginx -s quit`        graceful shutdown
+* `nginx -s reload`	changing configuration, starting new worker processes with a new configuration, graceful shutdown of old worker processes
+* `nginx -s reopen`	re-opening log files
