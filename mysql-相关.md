@@ -15,4 +15,6 @@
 
 ## STR_TO_DATE() 和DATE_FORMAT()函数的使用
 * `select * from moc_match_test where STR_TO_DATE(matchInterval,'%Y-%m-%d')<DATE_FORMAT( SYSDATE(),'%Y-%m-%d');`
-* **注意字段类型得转化**
+* > 注意字段类型的转化
+
+***
