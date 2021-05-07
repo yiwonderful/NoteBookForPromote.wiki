@@ -12,3 +12,7 @@
 * `when '西北大学长安校区体育馆' then 2`
 * `when '咸阳奥体中心体育场' then 1 end desc; `
 > tips: 默认asc排序 函数作用显示不了 用desc 倒叙处理的
+
+## STR_TO_DATE() 和DATE_FORMAT()函数的使用
+* `select * from moc_match_test where STR_TO_DATE(matchInterval,'%Y-%m-%d')<DATE_FORMAT( SYSDATE(),'%Y-%m-%d');`
+* **注意字段类型得转化**
