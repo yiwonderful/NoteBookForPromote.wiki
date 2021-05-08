@@ -18,3 +18,9 @@
 * > 注意字段类型的转化
 
 ***
+
+## VARIABLES 查找默认配置修改生效与否
+* `show VARIABLES like 'lower_case_table_names'`
+
+***
+
