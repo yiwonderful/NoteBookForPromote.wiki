@@ -7,6 +7,7 @@ rpm -i 安装软件包，i是install的意思，下面的-ivh是安装并显示�
 *  －qf：查找指定文件属于哪个RPM软件包[Query File]；
 *  －Va：校验所有的RPM软件包，查找丢失的文件[View Lost]；
 *  －e：删除包（erase）
+> ps:rpm适用于所有环境，而yum要有本地yum源才可以使用。yum是上层管理工具，可以自动解决依赖性，而rpm是底层管理工具;目前接触的大多直接用yum源
 
 ***
 
