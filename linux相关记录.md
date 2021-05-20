@@ -1,3 +1,5 @@
+### 通用：命令+help 查看，如 `docker --help`
+
 ## rpm常用命令组合
 rpm -i 安装软件包，i是install的意思，下面的-ivh是安装并显示安装过程
 *  －ivh：安装显示安装进度–install–verbose–hash
