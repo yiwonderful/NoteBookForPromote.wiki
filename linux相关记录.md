@@ -1,5 +1,5 @@
 ### 通用：命令+help 查看，如 `docker --help`
-
+![linux目录结构](static/picture/linux目录结构.jpg)
 > 目录
 
 >  
