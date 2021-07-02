@@ -103,12 +103,30 @@ rpm -i 安装软件包，i是install的意思，下面的-ivh是安装并显示�
 * z: gzip压缩
 * c: 创建压缩包
 * v: 显示打包压缩解压过程
-* f: 接着压缩
+* f: 指定文件名称
 * t: 查看压缩包内容
 * x: 解压
 * X: 指定文件列表形式排除不需要打包压缩的文件或目录
 * -exclude: 指定排除文件或目录不需要打包压缩的文件或目录（也可以用正则匹配/通配符等）
 * -C: 解压到指定目录
+> 一般用 `zcvf` 压缩 `xvf`解压缩,tar是打包，不是压缩,根据不同的文件 选择支持的gzip等包命令 解压和压缩！
+必要参数列举说明：
+* -A 新增压缩文件到已存在的压缩
+* -B 设置区块大小
+* -c 建立新的压缩文件
+* -d 记录文件的差别
+* -r 添加文件到已经压缩的文件
+* -u 添加改变了和现有的文件到已经存在的压缩文件
+* -x 从压缩的文件中提取文件
+* -t 显示压缩文件的内容
+* -z 支持gzip解压文件
+* -j 支持bzip2解压文件
+* -Z 支持compress解压文件
+* -v 显示操作过程
+* -l 文件系统边界设置
+* -k 保留原有文件不覆盖
+* -m 保留文件不被覆盖
+* -W 确认压缩文件的正确性
 
 ***
 
@@ -124,6 +142,44 @@ rpm -i 安装软件包，i是install的意思，下面的-ivh是安装并显示�
 > 区别：grep是根据文件的内容进行查找，会对文件的每一行按照给定的模式进行匹配查找。
 
 > 　　　find是根据文件的属性进行查找，如文件名，文件大小，所有者，所属组，是否为空，访问时间，修改时间。
-
+> 搜索的指令有 find,locate,whereis,which(find最全面,locate搜索linux本地数据库文件信息，whereis搜索程序名，which搜索环境变量下的命令，可判断是否存在此命令)
 ## 查看进程
 * `ps -ef|grep xx`
+* `ps aux|grep xx` 也为查看进程，区别点是展示的侧重点不同，根据需要选择
+
+## netstat 查看网络状态
+* -a (all) 显示所有选项，默认不显示LISTEN相关。
+* -t (tcp) 仅显示tcp相关选项。
+* -u (udp) 仅显示udp相关选项。
+* -n 拒绝显示别名，能显示数字的全部转化成数字。
+* -l 仅列出有在 Listen (监听) 的服务状态。
+
+* -p 显示建立相关链接的程序名
+* -r 显示路由信息，路由表
+* -e 显示扩展信息，例如uid等
+* -s 按各个协议进行统计
+* -c 每隔一个固定时间，执行该netstat命令。
+
+* LISTEN和LISTENING的状态只有用-a或者-l才能看到。
+
+***
+
+
+## 升级ssh过程中相关指令记录
+* `rpm -qa|grep XX `查找rpm中对应的rpm包
+* `rpm -ivh XX.rpm` (安装rpm包)
+* `rpm -Uvh XX.rpm `(升级rpm包)
+* `rpm -Uvh XX.rpm --nodeps`（安装时不检查依赖关系）
+* `rpm -Uvh --oldpackage openssh-server-6.6.1p1-22.el7`（还原rpm包）
+* `rpm -e XX.rpm`(卸载rpmb包，视情况可用--nodeps 后缀来不检查依赖卸载)
+* mv sourcefile destineFile 移动文件，可以重命名（mv 为移动文件 cp为复制文件）
+* curl -O http://IP/centos/centos7.repo 抓取浏览器文件到本地（可以解决因ssh连接失败，用http形式传文件）
+* find / -name XX 查找文件（根据属性查找）
+* tar zxvf XX.tar.gz(利用支持gzip的命令解压tar.gz文件内容)
+* systemctl restart sshd(重启ssh服务)
+* systemctl status sshd(查看状态详情)
+* whereis XX(查找路径)
+* yum install XX(利用yum源安装资源)
+
+
+
