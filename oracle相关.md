@@ -124,3 +124,12 @@
 * `where t1.session_id=t2.sid order by t2.logon_time; `
 * 清理(杀死)锁住的进程:
 * `alter system kill session 'sid,serial#'; `
+
+
+***
+
+## 执行function 等待超时，ora-04021
+* 查看锁定对象
+* `select * from dba_ddl_locks where name ='BOX_QUERYSQL';`
+* 清理(杀死)锁住的进程:
+* `alter system kill session 'sid,serial#'; `
