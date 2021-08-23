@@ -182,4 +182,6 @@ rpm -i 安装软件包，i是install的意思，下面的-ivh是安装并显示�
 * yum install XX(利用yum源安装资源)
 
 
-
+## Failed to start redis.service: Unit not found.
+* `systemctl list-unit-files --type=service |grep "docker"`
+>如果有的话：`systemctl daemon-reload`
