@@ -8,3 +8,7 @@
 ## 以服务器的形式运行
 * 安装 `redis-server --service-install redis.windows.conf --loglevel notice --service-name testredis`
 * 卸载 `redis-server --service-uninstall  --service-name testredis`
+
+***
+## 基本操作
+* 进入命令行界面 `redis-cli ` 输入用户/密码，认证后既可查询redis存储数据
