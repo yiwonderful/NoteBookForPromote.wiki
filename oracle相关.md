@@ -133,3 +133,13 @@
 * `select * from dba_ddl_locks where name ='BOX_QUERYSQL';`
 * 清理(杀死)锁住的进程:
 * `alter system kill session 'sid,serial#'; `
+
+***
+## 闪回机制，回退数据
+`select * from sf_attr_info as of timestamp to_timestamp('2022-06-17 09:40:00', 'yyyy-mm-dd hh24:mi:ss');`
+
+`alter table sf_attr_info enable row movement;`
+
+`flashback table sf_attr_info to timestamp TO_TIMESTAMP('20220617 09:40:00','YYYYMMDD HH24:MI:SS');`
+
+`alter table sf_attr_info disable row movement`
