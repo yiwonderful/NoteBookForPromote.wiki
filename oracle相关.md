@@ -143,3 +143,13 @@
 `flashback table sf_attr_info to timestamp TO_TIMESTAMP('20220617 09:40:00','YYYYMMDD HH24:MI:SS');`
 
 `alter table sf_attr_info disable row movement`
+
+***
+## order by 指定数据
+`select rclx as "name", count(rclx) as "num" from sys_rcxx`
+`group by rclx`
+`order by DECODE(rclx,'两院院士',1`
+`               ,'国家级人才工程',2`
+`               ,'省级人才工程',3`
+`               ,'市级人才工程',4`
+`               ,'区级人才工程',5)`
